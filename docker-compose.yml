@@ -1,18 +1,16 @@
-version: "3.8"
-
 services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: geovision
-      POSTGRES_USER: geovision_user
-      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: ${POSTGRES_DB:-geovision}
+      POSTGRES_USER: ${POSTGRES_USER:-geovision_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U geovision_user"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-geovision_user}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -21,8 +19,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.backend
+    # env_file keeps container config in step with .env.example — without it
+    # values here silently drift from the documented ones.
+    env_file:
+      - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://geovision_user:change-me@db:5432/geovision
+      # Override only what must differ inside the network.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-geovision_user}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-geovision}
       BACKEND_CORS_ORIGINS: http://localhost:5173
     ports:
       - "8000:8000"
@@ -33,15 +36,25 @@ services:
       - ./backend:/app/backend
       - ./ai:/app/ai
       - ./dataset:/app/dataset
+      - ./outputs:/app/outputs
+      - ./models:/app/models
 
   dashboard:
     build:
       context: .
       dockerfile: Dockerfile.dashboard
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api/v1
+      VITE_WS_BASE_URL: ws://localhost:8000/api/v1
     ports:
       - "5173:5173"
+    depends_on:
+      - backend
     volumes:
       - ./dashboard:/app/dashboard
+      # Anonymous volume keeps the container's node_modules from being shadowed
+      # by the host bind mount, which would otherwise hide the installed deps.
+      - /app/dashboard/node_modules
 
 volumes:
   postgres_data:

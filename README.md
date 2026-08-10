@@ -1,17 +1,20 @@
 # GeoVision V2
 
-Construction site monitoring platform combining AI classification with real-time dashboard and device management.
+Construction site monitoring platform combining AI-based progress estimation with a real-time dashboard and unattended camera devices.
 
 ## Quick Start
 
 ### Local Development (SQLite)
 
 ```bash
+cp .env.example .env
+
 # Backend
 cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+alembic upgrade head
 uvicorn app.main:app --reload
 
 # Frontend (new terminal)
@@ -22,18 +25,23 @@ npm run dev
 
 Visit http://localhost:5173 (frontend) and http://localhost:8000/docs (backend API docs).
 
-### Docker (PostgreSQL)
+The AI stack is optional until M4 — `pip install -r requirements-ai.txt` adds it.
+
+### Docker (PostgreSQL) — ⚠️ unverified
 
 ```bash
-docker-compose up
+docker compose up --build
 ```
+
+Full instructions and per-step verification status: **[documentation/SETUP.md](./documentation/SETUP.md)**.
 
 ## Status
 
-⚠️ **Design-only scaffold — no source code yet.** All code directories are empty. The Quick
-Start below describes the *intended* workflow and does not work yet; see
-[documentation/ROADMAP.md](./documentation/ROADMAP.md) for the current state and the first
-implementation milestone.
+**Milestone M0 complete — the repository runs.** Backend, frontend, migrations, and tests all
+work; there are **no product features yet** (those begin at M1). See
+[documentation/ROADMAP.md](./documentation/ROADMAP.md).
+
+Docker is configured but **unverified** — see [SETUP.md §5](./documentation/SETUP.md).
 
 ## Documentation
 
@@ -42,7 +50,8 @@ implementation milestone.
 - **[documentation/DECISIONS.md](./documentation/DECISIONS.md)** — Open architectural decisions awaiting a ruling
 - **[documentation/ROADMAP.md](./documentation/ROADMAP.md)** — Current state, gap analysis, milestone plan
 - **[CLAUDE.md](./CLAUDE.md)** — Implementation guide for AI coding sessions
-- `documentation/SETUP.md` — *planned (M0)*: verified local dev, Docker, deployment steps
+- **[documentation/SETUP.md](./documentation/SETUP.md)** — Local dev, Docker, deployment (with verification status per step)
+- **[documentation/ANNOTATION_SPEC.md](./documentation/ANNOTATION_SPEC.md)** — Dataset contract: element classes, geometry, labelling rules *(proposed)*
 - `documentation/API.md` — *planned (M1)*: endpoint summary, once an API exists
 
 ## Project Structure
