@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-concrete-50 text-concrete-800 font-display antialiased;
+  }
+
+  :where(h1, h2, h3, h4) {
+    @apply font-semibold tracking-tight;
+  }
+}
