@@ -25,19 +25,36 @@ The defaults work as-is for local development.
 
 ### 1.2 Backend
 
-```bash
+**Run these from `backend/`, not the repository root.** The virtualenv lives in
+`backend/.venv`.
+
+```powershell
+# Windows PowerShell
 cd backend
 python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
+.\.venv\Scripts\Activate.ps1      # the leading .\ is REQUIRED in PowerShell
 pip install -r requirements.txt
 alembic upgrade head
 uvicorn app.main:app --reload
 ```
+
+```bash
+# macOS / Linux / Git Bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate          # Git Bash on Windows: source .venv/Scripts/activate
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn app.main:app --reload
+```
+
+> **PowerShell gotchas.** Without the leading `.\`, PowerShell treats `.venv\...` as a module
+> name and fails with *"The module '.venv' could not be loaded"*. If activation is blocked by
+> execution policy, use `.\.venv\Scripts\activate.bat`, or run
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+>
+> Activation is optional — `.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload`
+> works without it.
 
 - API → http://localhost:8000
 - Health → http://localhost:8000/health
@@ -52,7 +69,8 @@ pip install -r requirements-ai.txt
 
 ### 1.3 Frontend
 
-In a second terminal:
+In a second terminal. **Run from `dashboard/`** — `package.json` lives there, not at the
+repository root, so `npm` from the root fails with `ENOENT ... package.json`.
 
 ```bash
 cd dashboard
@@ -175,6 +193,13 @@ Outline, pending that decision:
 ---
 
 ## 7. Troubleshooting
+
+**`The module '.venv' could not be loaded`** (PowerShell) — two possible causes. You are in
+the repository root instead of `backend/`, or you omitted the leading `.\`. Both are required:
+`cd backend` then `.\.venv\Scripts\Activate.ps1`.
+
+**`ENOENT: no such file or directory, open '...\package.json'`** — you are running `npm` from
+the repository root. `package.json` lives in `dashboard/`.
 
 **`ModuleNotFoundError: No module named 'app'`** — run backend commands from
 `backend/`, with the virtualenv active.

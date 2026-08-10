@@ -9,19 +9,22 @@ Construction site monitoring platform combining AI-based progress estimation wit
 ```bash
 cp .env.example .env
 
-# Backend
+# Backend — run from backend/, not the repo root
 cd backend
 python -m venv .venv
-source .venv/bin/activate    # Windows: .venv\Scripts\activate
+source .venv/bin/activate               # PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 alembic upgrade head
 uvicorn app.main:app --reload
 
-# Frontend (new terminal)
+# Frontend (new terminal) — run from dashboard/, package.json lives there
 cd dashboard
 npm install
 npm run dev
 ```
+
+> PowerShell needs the leading `.\` on `Activate.ps1`. Both commands must be run from their
+> own subdirectory — see [SETUP.md §7](./documentation/SETUP.md) if either fails.
 
 Visit http://localhost:5173 (frontend) and http://localhost:8000/docs (backend API docs).
 
