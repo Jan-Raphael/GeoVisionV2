@@ -28,38 +28,49 @@ schemas, or APIs exist here.
 
 ## What is currently implemented
 
-**Nothing. The repository contains zero lines of source code.**
+**Infrastructure only — no product features.** M0 is complete.
 
-A recursive search for `*.py`, `*.ts`, `*.tsx`, `*.js`, `*.ino` returns no results. All 28
-code directories exist and are empty. What exists is documentation and configuration only.
+| Working | |
+|---|---|
+| Backend | FastAPI app, `Settings` with startup validation, async engine + session factory, typed errors, `/health`, `/docs` |
+| Database | Alembic wired to `Settings`; baseline revision applies cleanly to SQLite |
+| Frontend | Vite + React + TS + Tailwind build chain; dev server; `@/` alias; M0 status shell |
+| Tests | 25 passing (`pytest`) |
+| Repo | Under git, remote `github.com/Jan-Raphael/GeoVisionV2` |
 
-Do not infer that a feature exists because a folder or a config key mentions it.
+**Not implemented:** every product feature. No models beyond `Base`, no routes beyond
+`/health`, no auth, no projects, no AI, no firmware. `app.state.predictor` is `None` by design.
+
+Do not infer that a feature exists because a folder or config key mentions it.
 See [[Repository-State]].
 
 ---
 
 ## Active milestone
 
-**M0 — Foundation repair. NOT STARTED.**
+**M0 — COMPLETE** (2026-08-10). 8 of 9 DoD items verified; Docker unverified (unavailable in
+this environment) — see [[Risks-and-Tech-Debt]].
 
-M0 makes the repository runnable. It builds no product features: git init, `Settings`, DB
-session, `main.py` with `/health`, working Alembic, working frontend build, Dockerfiles,
-dependency fixes, one real test.
+**Next: M1 — Identity and access.** 🔴 **Blocked** on D-A2, D-A3, D-A7 — all three shape the
+database schema, and retrofitting any of them is expensive. Do not start M1 until they are
+ruled.
 
-M0 depends on **no** unresolved decision and can begin immediately.
-Full scope and its 9-point Definition of Done: `documentation/ROADMAP.md` §5.
+Unblocked work available now: none in the milestone sequence. The critical path runs through
+**annotation** (blocked on D-C10) and the M1 decisions.
 
 ---
 
 ## What has been completed
 
-Analysis and documentation only — four working sessions, all 2026-08-10. See
-[[Development-Log]].
+Seven sessions, all 2026-08-10. See [[Development-Log]].
 
 1. Product requirements transcribed into `documentation/PRODUCT_SPEC.md`
 2. Full repository analysis; `ARCHITECTURE.md`, `DECISIONS.md`, `ROADMAP.md` created
-3. All 36 architectural decisions written up as labelled proposals
-4. Two decisions ruled (D-C3, D-D7); this vault established
+3. All decisions written up as labelled proposals
+4. D-C3 and D-D7 ruled; this vault established
+5. AI pipeline inverted to detection-first (D-B10); D-B2 superseded
+6. `ANNOTATION_SPEC.md` drafted (proposed)
+7. **M0 implemented and verified**
 
 ---
 

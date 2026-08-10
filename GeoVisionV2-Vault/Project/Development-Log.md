@@ -25,6 +25,49 @@ assumed or invented.
 
 ---
 
+## 2026-08-10 · Session 7 — M0 implemented
+
+**First code in the repository.** Repo initialised and connected to
+`github.com/Jan-Raphael/GeoVisionV2` (confirmed empty beforehand — nothing was overwritten).
+Four commits: baseline, backend, frontend, Docker/docs.
+
+**Built:** `Settings` with startup validation · async engine + session factory · FastAPI app
+with lifespan, CORS, typed errors, `/health` · Alembic wired to `Settings` with an empty
+baseline revision · `Base` with an explicit constraint naming convention · test harness
+(in-memory DB via StaticPool, credential-free client) · relocated and completed the frontend
+build chain · both Dockerfiles · `documentation/SETUP.md`.
+
+**Verified:** 25 tests pass · `alembic upgrade head` · `/health`, `/docs`, `/openapi.json` all
+200 · CORS from `localhost:5173` · `type-check`, `lint`, `build` all exit 0 · dev server serves
+and the `@/` alias resolves.
+
+⚠️ **NOT verified: Docker.** Unavailable in this environment. Compose parses and both
+Dockerfiles resolve, but no image was built. Marked UNVERIFIED in SETUP.md and
+[[Risks-and-Tech-Debt]] rather than presented as working.
+
+**Bugs found and fixed during implementation, none previously recorded:**
+
+- **Relative SQLite paths resolve against the cwd**, so `uvicorn` from `backend/` and `alembic`
+  from the repo root would have silently used *different database files*. Now anchored to the
+  repo root inside `Settings` — a data-loss-shaped bug that would have been baffling to debug.
+- **`email-validator==2.1.0` is yanked upstream** → 2.2.0.
+- **`.gitignore` ignored `lib/` and `dist/` at any depth**, which would have swallowed a future
+  `dashboard/src/lib/`.
+- **No `.gitattributes`** — CRLF line endings would have broken scripts inside Linux containers.
+- **`tsconfig.node.json` cannot set both `composite` and `noEmit`** (TS6310) — caught by
+  type-check, which is exactly why it runs.
+- **The production secret-key check missed the `.env.example` placeholder**, since it only
+  matched the `config.py` default. Now catches every shipped placeholder plus short keys.
+
+**Judgement calls worth flagging:** AI deps split into `requirements-ai.txt` (the roadmap left
+this open) so the API installs without ~2 GB of torch. `App.tsx` is a status shell that pings
+`/health` rather than a blank page — it proves both halves talk, which is what DoD item 4
+actually means. MIT LICENSE added with an assumed copyright holder; **confirm it**.
+
+**Next: M1 — blocked** on D-A2, D-A3, D-A7.
+
+---
+
 ## 2026-08-10 · Session 6 — Annotation spec drafted
 
 Drafted `documentation/ANNOTATION_SPEC.md` (**PROPOSED**) to unblock D-C10, which is holding up

@@ -11,22 +11,21 @@ canonical: documentation/ROADMAP.md §2
 
 ---
 
-## Debt inherited from the scaffold — all fail on first use
+## Scaffold debt — ✅ CLEARED by M0
 
-Present in the repository right now. All are M0's job.
+All five original defects are fixed: git initialised, both Dockerfiles written, frontend build
+chain relocated and completed, dependencies corrected, Alembic wired. Detail and the smaller
+items found along the way are in [[Repository-State]].
 
-| # | Defect | Impact |
+## Open debt after M0
+
+| # | Item | Impact |
 |---|---|---|
-| 1 | **No version control.** Not a git repository, despite a populated `.gitignore` | **Highest risk on this page.** No recovery from any mistake, on a project with hardware work and model retraining ahead |
-| 2 | **Docker cannot start.** `docker-compose.yml` builds `Dockerfile.backend` and `Dockerfile.dashboard`; **neither exists.** Also mounts a nonexistent `./dataset` | The documented `docker-compose up` fails immediately |
-| 3 | **Frontend cannot build.** `package.json` is at the repo root but docs say `cd dashboard`. No `vite.config.ts`, `tsconfig.json`, or `index.html` | No frontend work is possible |
-| 4 | **AI stack has no dependencies.** No `torch`, `torchvision`, or `ultralytics` — plus `reportlab`, `qrcode`, `email-validator` missing | The central contribution has zero declared deps |
-| 5 | **Alembic cannot run.** `alembic/versions/` exists with no `alembic.ini`, no `env.py` | `alembic upgrade head` (a documented deploy step) fails |
-
-Smaller items: `.gitignore` ignores `lib/` at any depth, which would silently swallow a future
-`dashboard/src/lib/`. `passlib==1.7.4` with `bcrypt>=4.1` is a known incompatibility — pin
-`bcrypt<4.1`. `models/`, `dataset/`, `outputs/` are referenced by config and `.gitignore` but
-do not exist. `README.md` references a `LICENSE` file that does not exist.
+| 1 | ⚠️ **Docker never built.** Compose parses and both Dockerfiles resolve, but Docker was unavailable in the M0 environment | `docker compose up --build` is documented but **unproven**. Verify before relying on it — and before it appears in a demo |
+| 2 | **AI dependencies declared but never installed.** `requirements-ai.txt` uses version *ranges*, not pins, because they could not be resolved and tested here | Freeze with `pip freeze` once the pipeline runs — a thesis needs reproducible results |
+| 3 | **LICENSE holder unconfirmed.** MIT, copyright "Jan Raphael Macabulos" — chosen as a default because README referenced a LICENSE that did not exist | Confirm the name, and check whether the university has an IP policy that overrides the choice |
+| 4 | **`.env` is untracked and hand-copied.** Nothing verifies it stays in step with `.env.example` | A missing key surfaces as a startup failure rather than a clear message |
+| 5 | **No CI.** Tests, type-check, and lint all pass locally but nothing enforces that | Regressions land silently |
 
 ---
 

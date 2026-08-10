@@ -13,7 +13,10 @@ canonical: documentation/ROADMAP.md
 
 ## Current position
 
-**M0 — NOT STARTED.** Nothing after it has begun. See [[Current-Context]].
+**M0 — ✅ COMPLETE** (2026-08-10). 8 of 9 DoD items verified; Docker unverified.
+
+**M1 — 🔴 BLOCKED** on D-A2, D-A3, D-A7. All three shape the database schema and are expensive
+to retrofit. See [[Open-Questions]].
 
 ---
 
@@ -24,8 +27,8 @@ with something demonstrable.
 
 | # | Milestone | Size | Depends on | Blocked by |
 |---|---|---|---|---|
-| **M0** | Foundation repair — make the repo runnable | S | — | **nothing** |
-| M1 | Identity and access | M | M0 | D-A2, D-A3, D-A7 |
+| ~~**M0**~~ | ~~Foundation repair~~ ✅ **DONE** | S | — | — |
+| **M1** | Identity and access | M | M0 ✅ | 🔴 D-A2, D-A3, D-A7 |
 | M2 | Projects | M | M1 | D-F3, D-A5 |
 | M3 | Images (manual upload) | M | M2 | image serving undesigned |
 | M4 | AI and progress | L | M3 | **D-B2** |
@@ -54,19 +57,27 @@ threaten the core result.
 
 ---
 
-## M0 — the active milestone
+## M0 — complete
 
-**Objective:** a developer clones the repo, runs two commands, and gets a working backend and
-frontend that talk to each other. **No product features.**
+A developer can clone, run two commands, and get a working backend and frontend that talk to
+each other. All five scaffold defects fixed ([[Repository-State]]).
 
-Fixes the five defects in [[Repository-State]]: git init, `Settings` + DB session + `main.py`
-with `/health`, working Alembic, relocated and configured frontend build, Dockerfiles,
-dependency corrections (**including `ultralytics`** — D-C3), and a test harness with one real
-passing test.
+**Verified:** `pip install` · `alembic upgrade head` · `uvicorn` serving `/health`, `/docs`,
+`/openapi.json` (200) · CORS from `localhost:5173` · `pytest` (25 passed) · `npm install` ·
+`type-check` / `lint` / `build` (exit 0) · Vite dev server with `@/` alias resolving.
 
-**M0 depends on no unresolved decision and can start immediately.**
+⚠️ **`docker compose up --build` was NOT verified** — Docker is unavailable in the environment
+where M0 was completed. Compose parses and both Dockerfiles resolve, but no image has been
+built. Tracked in [[Risks-and-Tech-Debt]].
 
-Full scope and the 9-point Definition of Done: `documentation/ROADMAP.md` §5.
+## M1 — next, but blocked
+
+Identity and access: `User`, `ProjectMember`, auth service, permission matrix, register/login,
+`/me` profile.
+
+🔴 **Do not start.** D-A2 (permission matrix), D-A3 (ownership transfer / account deletion),
+and D-A7 (delete vs. archive) each change the schema, and `ProjectMember` must land at M1
+because every permission check reads it.
 
 ---
 
