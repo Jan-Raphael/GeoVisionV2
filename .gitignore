@@ -11,12 +11,9 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
 parts/
 sdist/
 var/
@@ -24,6 +21,11 @@ wheels/
 .venv
 venv/
 ENV/
+# NOTE: `lib/` and `dist/` are deliberately NOT ignored globally — a bare `lib/`
+# pattern also swallows dashboard/src/lib/, and a bare `dist/` is ambiguous.
+# Scope them to where build output actually lands (see Node section below).
+/lib/
+/lib64/
 
 # IDE
 .vscode/
@@ -37,8 +39,14 @@ ENV/
 node_modules/
 npm-debug.log
 yarn-error.log
-dist/
+dashboard/dist/
+.vite/
 .next/
+
+# Obsidian — keep the notes, ignore per-machine UI state
+GeoVisionV2-Vault/.obsidian/workspace.json
+GeoVisionV2-Vault/.obsidian/workspace-mobile.json
+GeoVisionV2-Vault/.obsidian/cache/
 
 # Database
 *.db

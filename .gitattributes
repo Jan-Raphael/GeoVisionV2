@@ -1,0 +1,20 @@
+# Normalize line endings. The repo is developed on Windows and runs in Linux
+# containers; without this, shell scripts and Dockerfiles break with CRLF.
+* text=auto eol=lf
+
+# Windows-only files keep CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary — never touch
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.pt   binary
+*.onnx binary
+*.glb  binary
+*.obj  binary

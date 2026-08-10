@@ -1,0 +1,21 @@
+# AI / inference dependencies — install on top of requirements.txt
+#
+#   pip install -r requirements.txt -r requirements-ai.txt
+#
+# Split out deliberately: torch is ~2 GB and is not needed for backend API work,
+# CI on non-AI milestones, or the frontend container. The system is designed to
+# run fully with inference disabled (D-C8), so this is genuinely optional until M4.
+#
+# On Linux/CI, force CPU wheels to avoid pulling CUDA:
+#   pip install -r requirements-ai.txt --index-url https://download.pytorch.org/whl/cpu
+
+# Ranges rather than exact pins because these have not yet been installed and
+# verified in this environment. FREEZE THEM (pip freeze) once the pipeline runs
+# end-to-end — a thesis needs reproducible results (see ARCHITECTURE.md 5.6).
+torch>=2.1,<3
+torchvision>=0.16,<1
+
+# Object detection — REQUIRED for v2, not optional (D-C3).
+# Use the -seg variants: coverage measurement needs masks, and boxes are stored
+# as 4-point polygons so one model covers all classes (ANNOTATION_SPEC.md 3).
+ultralytics>=8.1,<9

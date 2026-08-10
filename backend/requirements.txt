@@ -1,15 +1,37 @@
+# ---- Web framework ----
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# ---- Database ----
 sqlalchemy[asyncio]==2.0.23
 asyncpg==0.29.0
 aiosqlite==0.19.0
+alembic==1.13.1
+greenlet==3.0.3            # required by SQLAlchemy async; pinned rather than left implicit
+
+# ---- Config & validation ----
 pydantic==2.5.0
 pydantic-settings==2.1.0
+email-validator==2.2.0     # required by pydantic EmailStr; registration takes an email
+                           # (2.1.0 is yanked upstream — do not downgrade)
+
+# ---- Auth ----
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
+bcrypt==4.0.1              # passlib 1.7.4 breaks against bcrypt>=4.1 — do not unpin
+
+# ---- Media & reporting ----
 pillow==10.1.0
-python-multipart==0.0.6
-alembic==1.13.1
+reportlab==4.0.7           # PDF reports
+qrcode[pil]==7.4.2         # device pairing QR
+
+# ---- Testing ----
 pytest==7.4.3
 pytest-asyncio==0.21.1
 httpx==0.25.2
+
+# ---- AI ----
+# Installed separately: see requirements-ai.txt.
+# Kept out of this file so the API can be installed without a ~2 GB torch
+# download — CI, the frontend container, and most backend work do not need it.
