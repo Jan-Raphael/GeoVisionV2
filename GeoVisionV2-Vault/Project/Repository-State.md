@@ -88,7 +88,7 @@ Not assumptions — actual commitments visible in the configuration:
 - **Auth:** python-jose + passlib/bcrypt
 - **Frontend:** React 18, TS 5, Vite 5, Tailwind 3, Router 6, Axios, **Recharts**
 - **Timezone:** `Asia/Manila`
-- **Stage taxonomy:** Foundation, Framing, Roofing, Finishing *(4 stages)*
+- **Stage taxonomy:** Foundation, Structural, Roofing, Finishing *(4 stages)*
 
 Recharts is already chosen — do not re-litigate the charting library.
 

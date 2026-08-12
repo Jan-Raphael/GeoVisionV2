@@ -44,7 +44,7 @@ assume anything from V1 exists here.
 
 **The AI can never complete a project.**
 
-Four exterior stages — Foundation, Framing, Roofing, Finishing — each contribute 20%, so the
+Four exterior stages — Foundation, Structural, Roofing, Finishing — each contribute 20%, so the
 AI tops out at **80%**. The final **20%** is awarded only when the owner physically inspects
 the site and marks it finished.
 

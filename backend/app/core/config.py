@@ -63,7 +63,7 @@ class Settings(BaseSettings):
 
     # ---- Progress model ----
     # Four INDEPENDENT stages, 20% each. Final 20% is manual approval only.
-    construction_stages: str = "Foundation,Framing,Roofing,Finishing"
+    construction_stages: str = "Foundation,Structural,Roofing,Finishing"
     stage_weight_percent: int = 20
     ai_progress_cap: int = 80
     approval_weight_percent: int = 20

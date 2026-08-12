@@ -54,7 +54,7 @@ assumptions:
 - **Frontend:** React 18 + TypeScript 5 + Vite 5 + Tailwind 3 + React Router 6 + Axios + Recharts *(package.json)*
 - **Charting:** Recharts — already chosen, do not re-litigate
 - **Timezone:** `Asia/Manila` *(.env.example)*
-- **Stage taxonomy:** Foundation, Framing, Roofing, Finishing *(.env.example, 4 stages)*
+- **Stage taxonomy:** Foundation, Structural, Roofing, Finishing *(.env.example, 4 stages)*
 
 ### 1.4 Provenance warning
 

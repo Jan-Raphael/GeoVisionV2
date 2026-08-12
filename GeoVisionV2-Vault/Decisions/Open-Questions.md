@@ -6,7 +6,7 @@ canonical: documentation/DECISIONS.md
 
 # Open Questions
 
-The **12** items awaiting a user ruling, plus contradictions found but deliberately unresolved.
+The **9** items awaiting a user ruling, plus contradictions found but deliberately unresolved.
 
 > **Claude Code: do not implement anything that depends on an item here.** Do not pick a
 > default and proceed. Raise it, then work on something unblocked.
@@ -34,12 +34,6 @@ includes large background regions, so coverage is overestimated and varies with 
 mat, formwork), boxes for *discrete* ones (columns, windows, doors, workers, equipment). This
 requires declaring each class `discrete | continuous` **before** annotating, which is also what
 the aggregation layer needs.
-
-### D-B8 · "Framing" or "Structural"?
-
-The clarified pipeline says **Structural**; `.env.example` and older docs say **Framing**. Stage
-names are stored as strings, so renaming after data exists means a migration or two names for
-one concept. **Free now, costly later.** Affects stage-completion labelling.
 
 ### D-C9 · Does ResNet18 stay, and in what role?
 
@@ -74,7 +68,10 @@ The weighted indicator table **is the system's definition of progress**. It need
 construction-domain knowledge, not engineering. Weights can be provisional until M4, but the
 **element class list it depends on is urgent** (D-C10).
 
-Background for all five: [[AI-Architecture]], [[Dataset-and-Model-Strategy]].
+Background for all four: [[AI-Architecture]], [[Dataset-and-Model-Strategy]].
+
+> ✅ **D-B8 resolved 2026-08-10:** stage 2 is **Structural**. Use these four names for
+> stage-completion labelling: Foundation, Structural, Roofing, Finishing.
 
 ---
 
@@ -87,21 +84,12 @@ a `Complete` class.**
 
 ---
 
-## Needed before M1 — these shape the database schema
+## Needed before M1 — the schema's last blocker
 
 ### D-A2 · Permission matrix per project role
 Three specific cells need a ruling: do **editor** and **engineer** differ at all (currently
 identical)? Can **manager** add members (currently owner-only)? Can **employee** upload
 (currently no)?
-
-### D-A3 · Ownership transfer and account deletion
-`Project.owner_id` is non-nullable. If a user deletes their account, their projects either
-cascade away — destroying collaborators' work — or deletion fails. Determines foreign-key
-`ondelete` behaviour across the schema.
-
-### D-A7 · Project deletion vs. soft archive
-Hard delete destroys images, predictions, and collaborators' history irreversibly. Also decides
-whether every query needs an archive filter — cheap now, expensive to retrofit.
 
 ---
 

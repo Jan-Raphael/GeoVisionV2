@@ -51,9 +51,8 @@ See [[Repository-State]].
 **M0 — COMPLETE** (2026-08-10). 8 of 9 DoD items verified; Docker unverified (unavailable in
 this environment) — see [[Risks-and-Tech-Debt]].
 
-**Next: M1 — Identity and access.** 🔴 **Blocked** on D-A2, D-A3, D-A7 — all three shape the
-database schema, and retrofitting any of them is expensive. Do not start M1 until they are
-ruled.
+**Next: M1 — Identity and access.** 🔴 **Blocked on D-A2 only.** D-A3 and D-A7 were ruled
+2026-08-10; D-A2 (the permission matrix) remains open and is the schema's last blocker.
 
 Unblocked work available now: none in the milestone sequence. The critical path runs through
 **annotation** (blocked on D-C10) and the M1 decisions.
@@ -113,29 +112,28 @@ These cause the most expensive rework if missed. Full reasoning in `ARCHITECTURE
    or it does not. Progress comes from *how much* was found — counts and coverage.
 9. **Stages are INDEPENDENT and overlap.** There is no single "current stage." `Unobserved` is
    not `0%` — scoring a hidden roof as zero reports a finished roof as not started.
-8. **Account role ≠ project role.** `User.account_role` is profile metadata and must **never**
-   drive an authorization decision. Only `ProjectMember.role` does.
-9. **Project code parsing splits from the RIGHT.** The code itself contains an underscore
-   (`NG_00`), so `split("_")[0]` is wrong. Use `stem.rsplit("_", 3)`.
-10. **The AI can never complete a project.** 80% is a hard ceiling; the last 20% is a human
+10. **Account role ≠ project role.** `User.account_role` is profile metadata and must **never**
+    drive an authorization decision. Only `ProjectMember.role` does.
+11. **Project code parsing splits from the RIGHT.** The code itself contains an underscore
+    (`NG_00`), so `split("_")[0]` is wrong. Use `stem.rsplit("_", 3)`.
+12. **The AI can never complete a project.** 80% is a hard ceiling; the last 20% is a human
     inspection gate.
+13. **Projects are archived, never deleted** (D-A7). Accounts are soft-deactivated; ownership
+    transfers rather than cascading (D-A3). Nothing cascades from `User`.
 
 ---
 
-## Unresolved decisions — 12 open
+## Unresolved decisions — 9 open
 
 Do not implement anything that depends on these. Details in [[Open-Questions]].
 
 | ID | Question | Needed by |
 |---|---|---|
 | **D-C10** | Boxes vs. polygons; final element class list | 🔥 **blocks annotation now** |
-| **D-B8** | Stage naming — "Framing" or "Structural"? | **before stage labelling** |
 | **D-C9** | Does ResNet18 stay, and in what role? | **before annotation** |
 | **D-C11** | Evaluation methodology and ground truth | **decide with D-C10** |
 | **D-B9** | The stage evidence rubric (domain knowledge) | M4 |
 | D-A2 | Exact permission matrix per project role | M1 |
-| D-A3 | Ownership transfer and account deletion | M1 |
-| D-A7 | Project hard delete vs. soft archive | M1 |
 | D-F3 | Which project fields are public | M2 |
 | D-D5 | SD-card-full policy on the device | M5 |
 | D-E5 | Deployment target / ESP32 reachability | M5 (lead time) |
@@ -145,6 +143,9 @@ Do not implement anything that depends on these. Details in [[Open-Questions]].
 USER REQUIREMENT) · D-C3 (object detection **is** in scope — USER REQUIREMENT) ·
 D-D7 (**WebSocket** for the device leg — DECIDED).
 **Superseded:** D-B2 — dissolved by D-B10; **no terminal `Complete` class is needed.**
+
+**Ruled 2026-08-10:** D-B8 (stage 2 is **Structural**) · D-A3 (soft-deactivate, transfer
+ownership, no hard delete while owning) · D-A7 (**archive only, never delete**).
 
 ---
 
@@ -158,7 +159,7 @@ fix the vault.
 |---|---|
 | `documentation/PRODUCT_SPEC.md` | What the product does — user-facing behaviour |
 | `documentation/ARCHITECTURE.md` | Technical design — boundaries, data model, AI, storage |
-| `documentation/DECISIONS.md` | All 36 decisions, their status and rationale |
+| `documentation/DECISIONS.md` | All 44 decisions, their status and rationale |
 | `documentation/ROADMAP.md` | Current state, gap analysis, milestones, M0 scope |
 | `documentation/ANNOTATION_SPEC.md` | Dataset contract — classes, geometry, labelling rules *(PROPOSED, awaiting approval)* |
 | `CLAUDE.md` | Implementation guide — API signatures, schema shapes, phases |

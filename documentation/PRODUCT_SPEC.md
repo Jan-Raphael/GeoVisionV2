@@ -60,7 +60,7 @@ Shows only the fields the owner has published:
 
 - Estimated progress and the progress calculator breakdown
 - Timeline graph of progression over time
-- Stage percentages (Foundation / Framing / Roofing / Finishing)
+- Stage percentages (Foundation / Structural / Roofing / Finishing)
 - Project handler — linked to their profile if public
 - Latest image with its GPS coordinates and timestamp
 - **A map link** that opens the coordinates in an external map app
@@ -125,7 +125,7 @@ changing it would orphan every already-stored filename.
 - Timeline graph of progression
 - Deadline and days remaining
 - Status
-- **Stage percentages** — Foundation, Framing, Roofing, Finishing
+- **Stage percentages** — Foundation, Structural, Roofing, Finishing
 - Images from recent weeks/months, each with GPS coordinates and timestamp
 - **Remarks** — delay notices, weather advisories ("typhoon expected, reasonable delay"),
   inactivity notes
@@ -141,16 +141,16 @@ Four exterior stages, each worth **20%**:
 | Stage | Weight |
 |---|---|
 | Foundation | 20% |
-| Structural \* | 20% |
+| Structural | 20% |
 | Roofing | 20% |
 | Finishing | 20% |
 | **AI-derived maximum** | **80%** |
 | Checking / Approval (manual) | 20% |
 | **Total** | **100%** |
 
-\* 🔓 **D-B8 — naming unconfirmed.** Earlier documents and `.env.example` say **Framing**.
-The clarified pipeline says **Structural**. Not yet applied to config; confirm before
-stage-completion labelling begins.
+✅ **Stage names are settled** — D-B8, user decision 2026-08-10. Stage 2 is **Structural**
+(not "Framing"). Names are stored in predictions as strings, so this is now fixed for the
+life of the dataset.
 
 **Stages are independent and may overlap.** They are *not* a sequence with a single "current"
 position. A site can legitimately read:

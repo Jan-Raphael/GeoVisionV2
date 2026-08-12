@@ -30,10 +30,10 @@ Where an entry mixes provenance — your requirement plus a proposed mechanism �
 | **A — Access, ownership, lifecycle** ||||
 | D-A1 | Account role vs. project role | PROPOSED | M1 |
 | D-A2 | Permission matrix per project role | NEEDS USER DECISION | M1 |
-| D-A3 | Ownership transfer, account deletion | NEEDS USER DECISION | M1 |
+| D-A3 | Ownership transfer, account deletion | ✅ RESOLVED — USER DECISION | — |
 | D-A4 | Member removal and attribution | PROPOSED | M7 |
 | D-A5 | Profile visibility vs. project visibility | PROPOSED | M2 |
-| D-A7 | Project deletion vs. deactivation | NEEDS USER DECISION | M1 |
+| D-A7 | Project deletion vs. deactivation | ✅ RESOLVED — USER DECISION (archive only) | — |
 | **B — Progress and stages** ||||
 | D-B1 | The 80% + 20% approval model | USER REQUIREMENT + PROPOSED | M4 |
 | D-B2 | Confidence vs. actual progress | ⚠️ **SUPERSEDED** by D-B10 | — |
@@ -42,7 +42,7 @@ Where an entry mixes provenance — your requirement plus a proposed mechanism �
 | D-B5 | Camera disagreement | PROPOSED | M5 |
 | D-B6 | Stage regression | PROPOSED | M4 |
 | D-B7 | Global vs. per-type stage sets | PROPOSED | M4 |
-| D-B8 | Stage naming — "Framing" or "Structural"? | **NEEDS USER DECISION** | **before annotation** |
+| D-B8 | Stage naming — **Structural** | ✅ RESOLVED — USER DECISION | — |
 | D-B9 | The stage evidence rubric | **NEEDS USER DECISION** | M4 (class list urgent) |
 | D-B10 | Detection-first evidence pipeline | ✅ **USER REQUIREMENT** | — |
 | **C — AI architecture** ||||
@@ -243,36 +243,48 @@ work already done. **This is the highest-urgency open item.**
 
 ## D-B8 · Stage taxonomy — "Framing" or "Structural"?
 
-**Label:** **NEEDS USER DECISION** — small, but it propagates everywhere
+**Label:** ✅ **RESOLVED — USER DECISION** · ruled 2026-08-10
 
-### 1. Problem
-The clarified pipeline names the four stages **Foundation, Structural, Roofing, Finishing**.
-Every existing artifact says **Foundation, Framing, Roofing, Finishing** — `.env.example`
-(`CONSTRUCTION_STAGES`), `PRODUCT_SPEC.md`, `CLAUDE.md`, `ARCHITECTURE.md`.
+> **Ruling.** Stage 2 is **Structural**, not "Framing". The four AI-estimated stages are:
+>
+> | # | Stage | Weight |
+> |---|---|---|
+> | 1 | **Foundation** | 20% |
+> | 2 | **Structural** | 20% |
+> | 3 | **Roofing** | 20% |
+> | 4 | **Finishing** | 20% |
+> | | **AI maximum** | **80%** |
+> | | Manual Project Handler approval | 20% |
+> | | **Total** | **100%** |
+>
+> Stage names are now **fixed for the life of the dataset**. They are stored in predictions as
+> strings, so any later rename requires a migration.
 
-### 2. Options
-(A) Adopt **Structural** everywhere. (B) Keep **Framing**. (C) Treat them as the same stage
-with a display label.
+### 1. Problem (as decided)
+The clarified pipeline named the stages Foundation/Structural/Roofing/Finishing while every
+existing artifact said "Framing".
 
-### 3. Recommendation
-**A, if the change was intentional.** "Structural" is the broader and more accurate term for
-Philippine construction practice — reinforced-concrete frames, columns, and beams are
-structural work, and "framing" carries a timber-framing connotation that may not match the
-buildings being monitored.
+### 2. Options considered
+(A) Adopt **Structural** everywhere. (B) Keep **Framing**. (C) Same stage, display label only.
 
-**Flagged rather than applied** because it may simply have been a wording slip.
+### 3. Outcome
+**A.** "Structural" is the broader and more accurate term for Philippine practice —
+reinforced-concrete frames, columns, and CHB walls are structural work, whereas "framing"
+carries a timber-framing connotation that does not match the buildings being monitored.
 
-### 4. Why it matters for a thesis prototype
-Stage names are stored in predictions as **strings**, not indices, so a rename after data
-exists means either a migration or two names for one concept in the historical record. Renaming
-now costs nothing; renaming later costs data integrity.
+### 4. Applied to
+`.env.example` (`CONSTRUCTION_STAGES`) · `backend/app/core/config.py` (default) ·
+`PRODUCT_SPEC.md` · `ROADMAP.md` · `CLAUDE.md` · vault notes.
 
-### 5. What changes
-One config value, four documents, and the annotation guide. Nothing structural.
+Historical entries in the development log retain the old name deliberately — they record what
+was true at the time.
 
-### 6. Finalize before implementation?
-**Before annotation continues**, since stage-completion ground truth (task 2 in
-ARCHITECTURE §5.7) will be labelled with these names.
+### 5. Consequence for annotation
+Stage-completion ground truth (`ANNOTATION_SPEC.md` §8a) must be labelled with these four
+names. Element annotation is unaffected — element classes never reference stage names.
+
+### 6. Status
+Resolved. No further action beyond keeping the names stable.
 
 ---
 
@@ -1233,29 +1245,46 @@ between an editor and an engineer?" — which you should be able to answer in on
 
 ## D-A3 · Ownership transfer and account deletion
 
-**Label:** **NEEDS USER DECISION**
+**Label:** ✅ **RESOLVED — USER DECISION** · ruled 2026-08-10
 
-**1. Problem.** `Project.owner_id` is non-nullable. If a user deletes their account, their
-projects either cascade away — destroying collaborators' work — or the deletion fails.
-Your brief does not cover it.
+> **Ruling.** Four rules:
+> 1. User accounts are **soft-deactivated**, never immediately hard-deleted.
+> 2. A project owner **can transfer ownership** to an existing project member.
+> 3. A user **cannot be hard-deleted while they still own projects** — transfer first.
+> 4. Existing project history and attribution are **preserved** in all cases.
 
-**2. Options.** (A) Block account deletion while projects are owned. (B) Transfer ownership to
-a member, then delete. (C) Cascade delete. (D) Soft-delete the user; projects keep the
-reference.
+### 1. Problem (as decided)
+`Project.owner_id` is non-nullable. Deleting a user would either cascade their projects away —
+destroying collaborators' work — or fail outright.
 
-**3. Recommendation.** **D + B.** Soft-delete users (`is_active=false`) so ownership and
-attribution survive, and support explicit transfer to an existing member. Block hard deletion
-while projects are owned, prompting for transfer.
+### 2. Options considered
+(A) Block deletion while projects are owned. (B) Transfer, then delete. (C) Cascade delete.
+(D) Soft-delete the user, projects keep the reference.
 
-**4. Thesis fit.** Option C is a data-loss trap — one person leaving destroys a shared
-project. This also matters for a real handover scenario, which your collaboration requirement
-implies: two people running a site, one leaves.
+### 3. Outcome
+**D + B + A combined**, as ruled above. Option C is explicitly rejected: one person leaving
+must never destroy a shared project, and deleted images would retroactively change past
+progress figures the AI had already computed.
 
-**5. What changes.** `User.is_active` already exists. A transfer endpoint. Deletion is a
-guarded flow, not a `DELETE`.
+### 4. What this fixes for the schema
+It settles **foreign-key `ondelete` behaviour across the whole schema** — the reason this had
+to be decided before M1. Nothing cascades from `User`:
 
-**6. Finalize?** **Yes — before M1.** It determines foreign-key `ondelete` behaviour across
-the schema.
+| Reference | Behaviour |
+|---|---|
+| `Project.owner_id → User` | never cascades; blocked while projects are owned |
+| `Image.uploaded_by_id → User` | survives independently; attribution retained |
+| `ProjectMember.user_id → User` | membership removable; content untouched (D-A4) |
+| `Project.approved_by_id → User` | retained — an approval record must not lose its approver |
+
+### 5. What changes at M1
+- `User.is_active` (already specified) becomes the deactivation flag
+- A `POST /projects/{id}/transfer-ownership` endpoint, owner-only, target must already be a member
+- Account deletion is a guarded flow that refuses while `owner_id` references exist
+- Deactivated users: cannot log in; their name still renders on historical content
+
+### 6. Status
+Resolved. Implement at M1.
 
 ---
 
@@ -1327,31 +1356,46 @@ Not blocking. Needed at **M2** when the public project schema is written.
 
 ## D-A7 · Project deletion vs. deactivation
 
-**Label:** **NEEDS USER DECISION**
+**Label:** ✅ **RESOLVED — USER DECISION** · ruled 2026-08-10
 
-**1. Problem.** Can a project be deleted? Hard deletion destroys images, predictions, and
-collaborators' history irreversibly. It also determines whether every query needs an
-`is_deleted` filter — a decision that touches every repository method.
+> **Ruling.** Projects are **archived, never permanently deleted.** Soft archival, such that:
+> - project data remains intact
+> - images and predictions remain available
+> - collaborators' history is preserved
+> - the owner can **restore** an archived project
+>
+> **There is no hard-delete path for projects.**
 
-Note your brief lists *inactive* as a project **status** (a derived condition — no progress for
-a while), which is a different thing from an owner deliberately archiving a project. Both may
-be needed.
+### 1. Problem (as decided)
+Whether a project could be destroyed, and whether every query would need an archive filter.
 
-**2. Options.** (A) Hard delete. (B) Soft archive — hidden, restorable. (C) Archive only, no
-deletion. (D) Archive, with hard delete after a grace period.
+### 2. Options considered
+(A) Hard delete. (B) Soft archive — hidden, restorable. (C) Archive only, no deletion at all.
+(D) Archive with hard delete after a grace period.
 
-**3. Recommendation.** **B.** `archived_at` on `Project`. Archived projects vanish from all
-listings and the public feed, stay restorable by the owner, and keep their data. Add the
-column at M1 even if the UI comes later — retrofitting soft-delete across existing queries is
-far more expensive than including it from the start.
+### 3. Outcome
+**C.** Archive only. Stronger than the original recommendation (B) — no deletion path exists,
+so there is no route by which a project's history can be lost.
 
-**4. Thesis fit.** Irreversible deletion in a demo is a hazard; archive is safe, trivially
-implemented, and demonstrable. It also protects your own test data during development.
+Note this is distinct from the *Inactive* project **status**, which is a derived condition (no
+progress for a while) computed on read. Archiving is a deliberate owner action; Inactive is an
+observation. Both exist and mean different things.
 
-**5. What changes.** `Project.archived_at`; every listing repository filters it; an
-archive/restore endpoint.
+### 4. What changes at M1
+- `Project.archived_at` (nullable timestamp) — **added at M1**, even though the UI lands later.
+  Retrofitting an archive filter across every existing query is far more expensive.
+- Every listing repository filters `archived_at IS NULL` by default
+- Archived projects disappear from listings, search, and the public feed
+- `POST /projects/{id}/archive` and `/restore`, both owner-only (see D-A2)
+- Devices on an archived project stop accepting uploads; the token is not revoked, so restore
+  is clean
 
-**6. Finalize?** **Yes — before M1.** It affects every project query written from that point on.
+### 5. Why this is the safer answer for a thesis
+Irreversible deletion during a live demonstration is a category of failure worth designing out
+entirely. It also protects your own development and test data.
+
+### 6. Status
+Resolved. Column added at M1; endpoints when the UI needs them.
 
 ---
 
@@ -1579,3 +1623,6 @@ Entries stay in place with their rationale; this is the index.
 | D-D7 | **WebSocket** for the device leg (and the dashboard leg) | DECIDED | 2026-08-10 |
 | D-B10 | **Detection-first evidence pipeline**; overlapping stages; evidence aggregation, not classification | USER REQUIREMENT | 2026-08-10 |
 | D-B2 | ⚠️ **Superseded** by D-B10 — resolved structurally, not by ruling | — | 2026-08-10 |
+| D-B8 | Stage 2 is **Structural**, not "Framing". Four stages × 20% = 80% AI max + 20% manual | USER DECISION | 2026-08-10 |
+| D-A3 | Soft-deactivate accounts; owner may transfer ownership to a member; no hard delete while owning projects; history and attribution preserved | USER DECISION | 2026-08-10 |
+| D-A7 | Projects are **archived, never deleted**. Data, images, predictions and collaborator history retained; owner can restore | USER DECISION | 2026-08-10 |

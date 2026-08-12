@@ -12,8 +12,8 @@ canonical: documentation/DECISIONS.md
 >
 > Labels defined in [[Status-Vocabulary]]. **Never promote PROPOSED → DECIDED.**
 
-**Totals:** 44 decisions · 5 USER REQUIREMENT · 1 DECIDED · 26 PROPOSED · 1 SUPERSEDED ·
-**12 open**
+**Totals:** 44 decisions · 5 USER REQUIREMENT · 3 USER DECISION · 1 DECIDED · 26 PROPOSED ·
+1 SUPERSEDED · **9 open**
 *(mixed-provenance entries — D-B1, D-B4, D-D5 — count under two labels)*
 
 ---
@@ -25,24 +25,24 @@ canonical: documentation/DECISIONS.md
 | **D-B10** | **Detection-first evidence pipeline**; overlapping stages; progress from aggregated evidence, not classification | USER REQUIREMENT | 2026-08-10 |
 | **D-C3** | Object detection **is** in scope — part of the stated research contribution | USER REQUIREMENT | 2026-08-10 |
 | **D-D7** | **WebSocket** for the device upload leg (and the dashboard leg) | DECIDED | 2026-08-10 |
+| **D-B8** | Stage 2 is **Structural**; 4 stages × 20% = 80% + 20% manual | USER DECISION | 2026-08-10 |
+| **D-A3** | Soft-deactivate; transfer ownership; no hard delete while owning; history preserved | USER DECISION | 2026-08-10 |
+| **D-A7** | Projects **archived, never deleted**; owner can restore | USER DECISION | 2026-08-10 |
 | **D-B2** | ⚠️ **SUPERSEDED** by D-B10 — resolved structurally, not by ruling. No terminal class needed | — | 2026-08-10 |
 
 ---
 
-## 🔴 Open — 12
+## 🔴 Open — 9
 
 Full detail and urgency in [[Open-Questions]].
 
 | ID | Question | Needed by |
 |---|---|---|
 | **D-C10** | Boxes vs. polygons; final element class list | 🔥 **URGENT — blocks annotation now** |
-| **D-B8** | Stage naming — "Framing" or "Structural"? | **before stage labelling** |
 | **D-C9** | Does ResNet18 stay, and in what role? | **before annotation** |
 | **D-C11** | Evaluation methodology and ground truth | **decide with D-C10** |
 | **D-B9** | The stage evidence rubric (domain knowledge) | M4 |
 | D-A2 | Permission matrix per project role | M1 |
-| D-A3 | Ownership transfer, account deletion | M1 |
-| D-A7 | Project hard delete vs. soft archive | M1 |
 | D-F3 | Which project fields are public | M2 |
 | D-D5 | SD-card-full policy | M5 |
 | D-E5 | Deployment target / device reachability | M5 (lead time) |
@@ -56,10 +56,10 @@ Full detail and urgency in [[Open-Questions]].
 |---|---|---|
 | D-A1 | Account role vs. project role — two separate concepts | PROPOSED |
 | D-A2 | Permission matrix per project role | 🔴 NEEDS USER DECISION |
-| D-A3 | Ownership transfer, account deletion | 🔴 NEEDS USER DECISION |
+| D-A3 | Ownership transfer, account deletion | ✅ USER DECISION |
 | D-A4 | Member removal keeps content and attribution | PROPOSED |
 | D-A5 | Profile visibility independent of project visibility | PROPOSED |
-| D-A7 | Project deletion vs. soft archive | 🔴 NEEDS USER DECISION |
+| D-A7 | Archive only, never delete | ✅ USER DECISION |
 
 ## B — Progress and stages
 
@@ -72,7 +72,7 @@ Full detail and urgency in [[Open-Questions]].
 | D-B5 | Camera disagreement is information, not noise | PROPOSED |
 | D-B6 | Stage regression needs confirmation; advances do not | PROPOSED |
 | D-B7 | Global stage list, not per-project-type table | PROPOSED |
-| D-B8 | Stage naming — "Framing" or "Structural"? | 🔴 NEEDS USER DECISION |
+| D-B8 | Stage 2 is **Structural** | ✅ USER DECISION |
 | D-B9 | The stage evidence rubric — defines progress | 🔴 NEEDS USER DECISION |
 | D-B10 | **Detection-first evidence pipeline; overlapping stages** | ✅ USER REQUIREMENT |
 
